@@ -1,0 +1,123 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 12 20% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 15 18% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 15 18% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 220 90% 56%;
+    --primary-foreground: 12 20% 8%;
+
+    --secondary: 260 90% 56%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 15 15% 25%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 220 90% 56%;
+    --accent-foreground: 12 20% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 15 20% 20%;
+    --input: 15 18% 16%;
+    --ring: 220 90% 56%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 12 20% 8%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 220 90% 56%;
+    --sidebar-primary-foreground: 12 20% 8%;
+    --sidebar-accent: 260 90% 56%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 15 20% 20%;
+    --sidebar-ring: 220 90% 56%;
+  }
+
+  .dark {
+    --background: 12 20% 8%;
+    --foreground: 0 0% 98%;
+    --card: 15 18% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 15 18% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 220 90% 56%;
+    --primary-foreground: 12 20% 8%;
+    --secondary: 260 90% 56%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 15 15% 25%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 220 90% 56%;
+    --accent-foreground: 12 20% 8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 15 20% 20%;
+    --input: 15 18% 16%;
+    --ring: 220 90% 56%;
+    --sidebar-background: 12 20% 8%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 220 90% 56%;
+    --sidebar-primary-foreground: 12 20% 8%;
+    --sidebar-accent: 260 90% 56%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 15 20% 20%;
+    --sidebar-ring: 220 90% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-background/50 backdrop-blur-xl border border-border;
+  }
+
+  .glass-light {
+    @apply bg-card/40 backdrop-blur-md border border-border/50;
+  }
+
+  .gradient-primary {
+    @apply bg-gradient-to-br from-primary via-primary/80 to-primary/60;
+  }
+
+  .gradient-accent {
+    @apply bg-gradient-to-br from-accent via-accent/80 to-accent/60;
+  }
+}
